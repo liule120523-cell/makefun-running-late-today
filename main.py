@@ -32,6 +32,9 @@ def validate(entry: str) -> str:
         raise ValueError("entry must be 1 to 200 characters")
     if "\n" in entry:
         raise ValueError("entry must be one line")
+    # Tight, per the brief: one sentence, and short enough to repeat.
+    if entry.count(".") != 1 or len(entry.split()) > 30:
+        raise ValueError("entry must be one tight sentence")
     # The brief's first test: a late excuse a reader gets with no context,
     # so the good deed that ate the time stays in the line.
     for detail in ("walked a grandma across the street", "8:12"):
